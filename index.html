@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Master - Versi Tagar Bet (Nominal BB Dipisah)</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f6f9; padding: 8px; color: #333; margin: 0; }
+        .container { max-width: 500px; background: white; padding: 12px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); margin: 5px auto; box-sizing: border-box; }
+        h2 { text-align: center; color: #007bff; margin-top: 5px; font-size: 20px; }
+        .section-border { border: 2px dashed #007bff; padding: 10px; border-radius: 8px; margin-bottom: 15px; background: #fafafa; }
+        .section-border.tarik-dalam { border-color: #6f42c1; background: #fbf9ff; }
+        .section-border.filter-section { border-color: #dc3545; background: #fff5f5; }
+        .section-title { font-weight: bold; font-size: 14px; margin-bottom: 10px; padding-bottom: 5px; border-bottom: 2px solid #ddd; }
+        
+        /* Baris Grid */
+        .form-row-inline { display: flex; gap: 4px; margin-bottom: 12px; width: 100%; box-sizing: border-box; }
+        .form-group-inline { flex: 1; text-align: center; min-width: 0; }
+        .form-group-inline label { display: block; font-weight: bold; margin-bottom: 4px; font-size: 12px; color: #495057; }
+        
+        /* Font input pas di HP */
+        .form-group-inline input[type="text"].input-angka { 
+            width: 100%; 
+            padding: 10px 2px; 
+            border: 1.5px solid #ccc; 
+            border-radius: 5px; 
+            box-sizing: border-box; 
+            font-size: 15px; 
+            font-weight: bold; 
+            text-align: center; 
+            background-color: #ffffff;
+            display: block;
+        }
+        .form-group-inline input[type="text"].input-angka:focus { border-color: #007bff; outline: none; background-color: #fff9e6; }
+        .section-border.tarik-dalam .form-group-inline input[type="text"].input-angka:focus { border-color: #6f42c1; }
+        
+        .form-group { margin-bottom: 12px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; font-size: 14px; }
+        input[type="text"], input[type="number"] { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; font-size: 16px; }
+        
+        textarea.input-filter { width: 100%; height: 120px; padding: 12px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; font-size: 16px; letter-spacing: 1px; font-weight: bold; color: #dc3545; resize: vertical; font-family: Arial, sans-serif; line-height: 1.4; margin-bottom: 8px; }
+        
+        .btn-group { display: flex; gap: 8px; margin-top: 10px; }
+        button { flex: 1; padding: 12px; color: white; border: none; border-radius: 5px; font-size: 14px; font-weight: bold; cursor: pointer; }
+        .btn-primary { background-color: #007bff; }
+        .btn-primary:hover { background-color: #0056b3; }
+        .btn-purple { background-color: #6f42c1; }
+        .btn-purple:hover { background-color: #563097; }
+        .btn-secondary { background-color: #6c757d; }
+        .btn-secondary:hover { background-color: #5a6268; }
+        .btn-danger { background-color: #dc3545; width: 100%; padding: 12px; font-size: 14px; }
+        .btn-danger:hover { background-color: #bd2130; }
+        .btn-success { background-color: #28a745; width: 100%; margin-top: 5px; padding: 12px; font-size: 15px;}
+        .btn-success:hover { background-color: #218838; }
+        
+        /* CSS pas pasang dua kolom nominal bet */
+        .bet-row { display: flex; gap: 8px; }
+        .bet-col { flex: 1; }
+        .bet-col label { font-size: 13px; color: #555; }
+        
+        .result-section { margin-top: 15px; padding: 12px; background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 5px; }
+        .result-title { font-weight: bold; color: #495057; font-size: 15px; margin-bottom: 5px; }
+        .result-box { padding: 10px; background-color: #e9ecef; border-radius: 5px; min-height: 35px; word-wrap: break-word; font-family: monospace; font-size: 15px; line-height: 1.5; }
+        .badge-kembar { background-color: #dc3545; color: white; padding: 2px 6px; border-radius: 3px; font-size: 12px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Generator Master (Format Tagar #)</h2>
+    
+    <div class="section-border">
+        <div class="section-title" style="color: #007bff;">1. FORM POLA TARUNG (POSISI)</div>
+        <div class="form-row-inline">
+            <div class="form-group-inline"><label>AS</label><input type="text" id="grupAs" class="input-angka" placeholder="0-9" inputmode="numeric" oninput="validasiInput(this)"></div>
+            <div class="form-group-inline"><label>KOP</label><input type="text" id="grupKop" class="input-angka" placeholder="0-9" inputmode="numeric" oninput="validasiInput(this)"></div>
+            <div class="form-group-inline"><label>KEPALA</label><input type="text" id="grupKepala" class="input-angka" placeholder="0-9" inputmode="numeric" oninput="validasiInput(this)"></div>
+            <div class="form-group-inline"><label>EKOR</label><input type="text" id="grupEkor" class="input-angka" placeholder="0-9" inputmode="numeric" oninput="validasiInput(this)"></div>
+        </div>
+        <div class="btn-group">
+            <button class="btn-primary" onclick="processEngine('POLTAR')">Proses Poltar</button>
+            <button class="btn-secondary" onclick="resetPoltarOnly()">Reset</button>
+        </div>
+    </div>
+
+    <div class="section-border tarik-dalam">
+        <div class="section-title" style="color: #6f42c1;">2. FORM POLA TARIK (TARUNG DALAM)</div>
+        <div class="form-row-inline">
+            <div class="form-group-inline"><label>Tardal AS</label><input type="text" id="tdAs" class="input-angka" placeholder="0-9" inputmode="numeric" oninput="validasiInput(this)"></div>
+            <div class="form-group-inline"><label>Tardal KOP</label><input type="text" id="tdKop" class="input-angka" placeholder="0-9" inputmode="numeric" oninput="validasiInput(this)"></div>
+            <div class="form-group-inline" style="flex: 1.5;"><label>Tardal 2D</label><input type="text" id="td2D" class="input-angka" placeholder="0-9" inputmode="numeric" oninput="validasiInput(this)"></div>
+        </div>
+        <div class="btn-group">
+            <button class="btn-purple" onclick="processEngine('TARIK')">Proses Tarik Dalam</button>
+            <button class="btn-secondary" onclick="resetTarikOnly()">Reset</button>
+        </div>
+    </div>
+
+    <div class="section-border filter-section">
+        <div class="section-title" style="color: #dc3545;">3. FILTER ANGKA MATI (2D BELAKANG)</div>
+        <div class="form-group">
+            <textarea id="inputAngkaMati" class="input-filter" placeholder="Contoh: 86,68,06 atau copypaste baris panjang..." oninput="validasiInputFilter(this)"></textarea>
+            <button class="btn-danger" onclick="resetFilterOnly()">Reset Filter</button>
+        </div>
+    </div>
+
+    <div class="form-group" style="margin-top: 20px;">
+        <div class="bet-row">
+            <div class="bet-col">
+                <label><b>Nominal Bet Biasa:</b></label>
+                <input type="number" id="nominal" placeholder="Contoh: 1000" inputmode="numeric" value="1000">
+            </div>
+            <div class="bet-col">
+                <label><b>Nominal Bet Kebalikan (BB):</b></label>
+                <input type="number" id="nominalBB" placeholder="Contoh: 500" inputmode="numeric" value="500">
+            </div>
+        </div>
+    </div>
+    
+    <hr style="border: 1px solid #ddd; margin: 20px 0;">
+
+    <div class="result-section" id="section4D" style="display:none;"><div class="result-title">Hasil 4D (<span id="total4D">0</span> Line):</div><div id="hasil4D" class="result-box"></div><button class="btn-success" onclick="salinHasil('hasil4D')">Salin Hasil 4D</button></div>
+    
+    <div class="result-section" id="section3D" style="display:none;"><div class="result-title">Hasil 3D (<span id="total3D">0</span> Line):</div><div id="hasil3D" class="result-box"></div><button class="btn-success" onclick="salinHasil('hasil3D')">Salin Hasil 3D</button></div>
+    
+    <div class="result-section" id="section3DKembarKepalaEkor" style="display:none;"><div class="result-title">Hasil 3D Kembar <span class="badge-kembar">Kepala = Ekor</span> (<span id="total3DKembarKepalaEkor">0</span> Line):</div><div id="hasil3DKembarKepalaEkor" class="result-box"></div><button class="btn-success" onclick="salinHasil('hasil3DKembarKepalaEkor')">Salin Kembar Kepala-Ekor</button></div>
+    <div class="result-section" id="section3DKembarKopKepala" style="display:none;"><div class="result-title">Hasil 3D Kembar <span class="badge-kembar">Kop = Kepala</span> (<span id="total3DKembarKopKepala">0</span> Line):</div><div id="hasil3DKembarKopKepala" class="result-box"></div><button class="btn-success" onclick="salinHasil('hasil3DKembarKopKepala')">Salin Kembar Kop-Kepala</button></div>
+    <div class="result-section" id="section3DKembarKopEkor" style="display:none;"><div class="result-title">Hasil 3D Kembar <span class="badge-kembar">Kop = Ekor</span> (<span id="total3DKembarKopEkor">0</span> Line):</div><div id="hasil3DKembarKopEkor" class="result-box"></div><button class="btn-success" onclick="salinHasil('hasil3DKembarKopEkor')">Salin Kembar Kop-Ekor</button></div>
+
+    <div class="result-section" id="section2DMurni" style="display:none;"><div class="result-title">Hasil 2D Biasa (<span id="total2DMurni">0</span> Line):</div><div id="hasil2DMurni" class="result-box"></div><button class="btn-success" onclick="salinHasil('hasil2DMurni')">Salin 2D Biasa</button></div>
+    <div class="result-section" id="section2DKebalikan" style="display:none;"><div class="result-title">Hasil 2D Kebalikan (<span id="total2DKebalikan">0</span> Line):</div><div id="hasil2DKebalikan" class="result-box"></div><button class="btn-success" onclick="salinHasil('hasil2DKebalikan')">Salin 2D Kebalikan</button></div>
+    <div class="result-section" id="section2DTwin" style="display:none;"><div class="result-title">Hasil 2D Twin (<span id="total2DTwin">0</span> Line):</div><div id="hasil2DTwin" class="result-box"></div><button class="btn-success" onclick="salinHasil('hasil2DTwin')">Salin 2D Twin</button></div>
+</div>
+
+<script>
+function validasiInput(input) { let bersih = input.value.replace(/[^0-9]/g, ''); input.value = Array.from(new Set(bersih)).join(''); }
+function validasiInputFilter(input) { input.value = input.value.replace(/[^0-9\,\s\*]/g, ''); }
+
+function isAngkaMati(lineString) {
+    let rawFilter = document.getElementById('inputAngkaMati').value;
+    if (!rawFilter || rawFilter.trim() === "") return false;
+    let daftarMati = rawFilter.match(/\d{2}/g);
+    if (!daftarMati || daftarMati.length === 0) return false;
+    return daftarMati.includes(lineString.substring(lineString.length - 2));
+}
+
+let set3DKembarKepalaEkor, set3DKembarKopKepala, set3DKembarKopEkor;
+
+function kelompokkan3D(string3D, targetSetUtama) {
+    if (isAngkaMati(string3D)) return;
+    let cKop = string3D.charAt(0); let cKep = string3D.charAt(1); let cEkor = string3D.charAt(2);
+    if (cKop === cKep && cKep === cEkor) {
+        set3DKembarKepalaEkor.add(string3D); set3DKembarKopKepala.add(string3D); set3DKembarKopEkor.add(string3D);
+    } else if (cKop === cKep) { set3DKembarKopKepala.add(string3D); } 
+      else if (cKop === cEkor) { set3DKembarKopEkor.add(string3D); } 
+      else if (cKep === cEkor) { set3DKembarKepalaEkor.add(string3D); } 
+      else { targetSetUtama.add(string3D); }
+}
+
+function processEngine(mode) {
+    sembunyikanSemuaSection();
+    let nominalBiasa = document.getElementById('nominal').value;
+    let nominalBB = document.getElementById('nominalBB').value;
+    if (nominalBiasa === "" || nominalBB === "") { alert("Mohon isi kedua nominal taruhan terlebih dahulu!"); return; }
+
+    let arrAs, arrKop, kombinasi2D = [];
+    let hasAs = false, hasKop = false, has2D = false;
+
+    if (mode === 'POLTAR') {
+        let asVal = document.getElementById('grupAs').value; let kopVal = document.getElementById('grupKop').value;
+        let kepVal = document.getElementById('grupKepala').value; let ekorVal = document.getElementById('grupEkor').value;
+        if (((asVal!==""?1:0) + (kopVal!==""?1:0) + (kepVal!==""?1:0) + (ekorVal!==""?1:0)) < 2) { alert("Mohon isi minimal 2 posisi poltar!"); return; }
+        
+        arrAs = asVal !== "" ? asVal.split('') : [""]; hasAs = asVal !== "";
+        arrKop = kopVal !== "" ? kopVal.split('') : [""]; hasKop = kopVal !== "";
+        let arrKep = kepVal !== "" ? kepVal.split('') : [""];
+        let arrEkor = ekorVal !== "" ? ekorVal.split('') : [""];
+        has2D = (kepVal !== "" && ekorVal !== "");
+
+        arrKep.forEach(kep => { arrEkor.forEach(ekor => { if(kep !== "" && ekor !== "") kombinasi2D.push({murni: kep+ekor, balik: ekor+kep, isTwin: kep===ekor, valid: true}); }); });
+    } else {
+        let asVal = document.getElementById('tdAs').value; let kopVal = document.getElementById('tdKop').value;
+        let td2dVal = document.getElementById('td2D').value;
+        if (td2dVal === "" || td2dVal.length < 2) { alert("Mohon isi minimal 2 angka di kolom Tardal 2D!"); return; }
+        
+        arrAs = asVal !== "" ? asVal.split('') : [""]; hasAs = asVal !== "";
+        arrKop = kopVal !== "" ? kopVal.split('') : [""]; hasKop = kopVal !== "";
+        has2D = true;
+
+        let arrAngka = td2dVal.split('');
+        for(let i=0; i<arrAngka.length; i++) {
+            for(let j=0; j<arrAngka.length; j++) {
+                let kep = arrAngka[i]; let ekor = arrAngka[j];
+                kombinasi2D.push({murni: kep+ekor, balik: ekor+kep, isTwin: kep===ekor, valid: true});
+            }
+        }
+    }
+
+    let set4D = new Set(); let set3D = new Set(); 
+    set3DKembarKepalaEkor = new Set(); set3DKembarKopKepala = new Set(); set3DKembarKopEkor = new Set();
+    let set2DMurni = new Set(); let set2DKebalikan = new Set(); let set2DTwin = new Set();
+    
+    arrAs.forEach(as => { arrKop.forEach(kop => { kombinasi2D.forEach(item => {
+        // 1. GENERATE 4D (Menggunakan Nominal Biasa)
+        if (hasAs && hasKop && has2D) {
+            if (!isAngkaMati(as + kop + item.murni)) set4D.add(as + kop + item.murni);
+            if (!isAngkaMati(as + kop + item.balik)) set4D.add(as + kop + item.balik);
+        }
+        // 2. GENERATE 3D (Menggunakan Nominal Biasa)
+        if (hasKop && has2D) {
+            kelompokkan3D(kop + item.murni, set3D);
+            kelompokkan3D(kop + item.balik, set3D);
+        }
+        // 3. GENERATE 2D
+        if (has2D) {
+            if (!isAngkaMati(item.murni)) { if (item.isTwin) set2DTwin.add(item.murni); else set2DMurni.add(item.murni); }
+            if (!isAngkaMati(item.balik) && !item.isTwin) set2DKebalikan.add(item.balik);
+        }
+    }); }); });
+    
+    tampilkanHasil('4D', set4D, nominalBiasa);
+    tampilkanHasil('3D', set3D, nominalBiasa);
+    tampilkanHasil('3DKembarKepalaEkor', set3DKembarKepalaEkor, nominalBiasa); tampilkanHasil('3DKembarKopKepala', set3DKembarKopKepala, nominalBiasa); tampilkanHasil('3DKembarKopEkor', set3DKembarKopEkor, nominalBiasa);
+    tampilkanHasil('2DMurni', set2DMurni, nominalBiasa); 
+    tampilkanHasil('2DKebalikan', set2DKebalikan, nominalBB); // <-- Khusus Kebalikan pakai nominal BB
+    tampilkanHasil('2DTwin', set2DTwin, nominalBiasa);
+}
+
+function tampilkanHasil(idLabel, setInput, nominal) {
+    let section = document.getElementById('section' + idLabel);
+    let box = document.getElementById('hasil' + idLabel);
+    let total = document.getElementById('total' + idLabel);
+    if (setInput.size > 0) {
+        let arrUrut = Array.from(setInput).sort();
+        box.innerText = arrUrut.join('*') + '#' + nominal;
+        total.innerText = arrUrut.length; section.style.display = 'block';
+    } else { section.style.display = 'none'; }
+}
+
+function sembunyikanSemuaSection() {
+    ['4D', '3D', '3DKembarKepalaEkor', '3DKembarKopKepala', '3DKembarKopEkor', '2DMurni', '2DKebalikan', '2DTwin'].forEach(sec => { if(document.getElementById('section' + sec)) document.getElementById('section' + sec).style.display = 'none'; });
+}
+function resetPoltarOnly() { document.getElementById('grupAs').value = ""; document.getElementById('grupKop').value = ""; document.getElementById('grupKepala').value = ""; document.getElementById('grupEkor').value = ""; sembunyikanSemuaSection(); }
+function resetTarikOnly() { document.getElementById('tdAs').value = ""; document.getElementById('tdKop').value = ""; document.getElementById('td2D').value = ""; sembunyikanSemuaSection(); }
+function resetFilterOnly() { document.getElementById('inputAngkaMati').value = ""; sembunyikanSemuaSection(); }
+function salinHasil(idElemen) { let teks = document.getElementById(idElemen).innerText; if (teks === "") return; let area = document.createElement("textarea"); area.value = teks; area.style.position = "fixed"; document.body.appendChild(area); area.select(); try { document.execCommand('copy'); alert("Angka berhasil disalin!"); } catch (err) { alert("Gagal menyalin."); } document.body.removeChild(area); }
+</script>
+</body>
+</html>
